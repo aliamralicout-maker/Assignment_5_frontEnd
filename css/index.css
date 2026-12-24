@@ -31,40 +31,29 @@
 
 .animation img {
     width: 50px;
-
+    transform: rotateY(180deg);
     position: absolute;
-    top: 50%;
     animation: move 10s infinite linear;
 }
 
-/* العربية الأولى */
-.animation img:first-child {
-    animation-delay: 0s;
-}
-
-/* العربية الثانية */
-.animation img:last-child {
-    animation-delay: -5s;
-}
 
 @keyframes move {
     0% {
-        left: -60px;
-        transform: translateY(-50%) rotateY(180deg);
+        left: -20%;
     }
 
     50% {
         left: 100%;
-        transform: translateY(-50%) rotateY(180deg);
+        transform: rotateY(180deg);
     }
 
     51% {
-        transform: translateY(-50%) rotateY(0deg);
+        transform: rotateY(360deg);
     }
 
     100% {
-        left: -60px;
-        transform: translateY(-50%) rotateY(0deg);
+        left: -20%;
+        transform: rotateY(360deg);
     }
 }
 
