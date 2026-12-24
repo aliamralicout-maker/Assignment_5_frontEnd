@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -21,40 +22,56 @@
 .animation {
     background-color: white;
     width: 800px;
+    height: 50px;
     position: relative;
     border-radius: 30px;
     overflow: hidden;
-    display: flex;
-    gap: 30px;
 }
 
+/* Cars Animation */
 .animation img {
     display: block;
-    width: 5%;
-    position: relative;
-    animation: move 20s infinite linear;
-    transform: rotateY(180deg);
+    width: 50px;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    animation: move 10s infinite linear;
+}
+
+.animation img:first-child {
+    animation-delay: 0s;
+}
+
+.animation img:last-child {
+    animation-delay: 5s;
 }
 
 @keyframes move {
-    0%{
-        left: -20%;
+    0% {
+        left: -60px;
+        transform: translateY(-50%) rotateY(180deg);
     }
 
-    50%{
-        transform: rotateY(180deg);
-        left: 100%;
+    49% {
+        left: calc(100% - 50px);
+        transform: translateY(-50%) rotateY(180deg);
     }
-    51%{
-        transform: rotateY(360deg);
-    }
-    
-    100%{
-        left: -20%;
-        transform: rotateY(360deg);
-    }
-} 
 
+    50% {
+        left: calc(100% - 50px);
+        transform: translateY(-50%) rotateY(0deg);
+    }
+
+    99% {
+        left: -60px;
+        transform: translateY(-50%) rotateY(0deg);
+    }
+
+    100% {
+        left: -60px;
+        transform: translateY(-50%) rotateY(180deg);
+    }
+}
 
 .logo {
     font-size: 22px;
@@ -90,7 +107,6 @@
     text-align: center;
     color: #fff;
     padding: 0 20px;
-
 }
 
 .hero-content h1 {
@@ -207,11 +223,8 @@
     font-size: 14px;
 }
 
-
-
-
+/* Grid Layout */
 .grid-layout {
-    /* background-color: tomato; */
     width: 70%;
     margin: auto;
     display: grid;
@@ -224,12 +237,10 @@
         "box4 box3"
         "box4 box3"
         "box5 box6"
-        "box5 box6"
-    ;
+        "box5 box6";
     border-radius: 10px;
     overflow: hidden;
 }
-
 
 .box1,
 .box2,
@@ -241,35 +252,27 @@
     position: relative;
 }
 
-
 .box1 {
-    /* background-color: teal; */
     grid-area: box1;
 }
 
 .box2 {
-    /* background-color: rgb(62, 0, 128); */
     grid-area: box2;
 }
 
-
 .box3 {
-    /* background-color: rgb(128, 0, 73); */
     grid-area: box3;
 }
 
 .box4 {
-    /* background-color: rgb(128, 122, 0); */
     grid-area: box4;
 }
 
 .box5 {
-    /* background-color: rgb(128, 64, 0); */
     grid-area: box5;
 }
 
 .box6 {
-    /* background-color: rgb(0, 128, 58); */
     grid-area: box6;
 }
 
@@ -299,8 +302,7 @@
     margin-bottom: .5rem;
 }
 
-
-/* hover */
+/* Hover */
 .grid-layout .card-parent-content-img:hover .card-content-img {
     top: 0;
 }
@@ -309,23 +311,21 @@
     transform: scale(1.1);
 }
 
-
-
-
+/* Media Query */
 @media (max-width: 800px) {
-    .grid-layout{
+    .grid-layout {
         width: 100%;
-        grid-template-rows: repeat(6 , 300px);
+        grid-template-rows: repeat(6, 300px);
         grid-template-areas:
-        "box1"
-        "box2"
-        "box3"
-        "box4"
-        "box5"
-        "box6"
-    ;
+            "box1"
+            "box2"
+            "box3"
+            "box4"
+            "box5"
+            "box6";
     }
-    .animation{
+
+    .animation {
         display: none;
     }
 }
