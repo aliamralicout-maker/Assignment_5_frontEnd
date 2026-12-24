@@ -15,8 +15,46 @@
     color: #fff;
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 1000;
 }
+
+.animation {
+    background-color: white;
+    width: 800px;
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    display: flex;
+    gap: 30px;
+}
+
+.animation img {
+    display: block;
+    width: 5%;
+    position: relative;
+    animation: move 20s infinite linear;
+    transform: rotateY(180deg);
+}
+
+@keyframes move {
+    0%{
+        left: -20%;
+    }
+
+    50%{
+        transform: rotateY(180deg);
+        left: 100%;
+    }
+    51%{
+        transform: rotateY(360deg);
+    }
+    
+    100%{
+        left: -20%;
+        transform: rotateY(360deg);
+    }
+} 
+
 
 .logo {
     font-size: 22px;
@@ -42,7 +80,7 @@
 /* Hero Section */
 .hero {
     height: 85vh;
-    background-image: linear-gradient(rgb(0, 0, 0 ,0.5),rgb(0, 0, 0 ,0.5)) , url('../images/FB_IMG_1680521638651.jpg');
+    background-image: linear-gradient(rgb(0, 0, 0, 0.5), rgb(0, 0, 0, 0.5)), url('../images/FB_IMG_1680521638651.jpg');
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
@@ -52,7 +90,7 @@
     text-align: center;
     color: #fff;
     padding: 0 20px;
-    
+
 }
 
 .hero-content h1 {
@@ -96,7 +134,7 @@
     text-shadow: 0px 0px 20px;
 }
 
-.cards-section h2::after{
+.cards-section h2::after {
     content: '';
     display: block;
     width: 200px;
@@ -107,7 +145,7 @@
     transform: rotate(3deg);
 }
 
-.cards-section h2::before{
+.cards-section h2::before {
     content: '';
     display: block;
     width: 200px;
@@ -167,4 +205,127 @@
 .card-btn {
     padding: 8px 16px;
     font-size: 14px;
+}
+
+
+
+
+.grid-layout {
+    /* background-color: tomato; */
+    width: 70%;
+    margin: auto;
+    display: grid;
+    grid-template-rows: repeat(7, 100px);
+    gap: 10px;
+    grid-template-areas:
+        "box1 box2"
+        "box1 box2"
+        "box1 box3"
+        "box4 box3"
+        "box4 box3"
+        "box5 box6"
+        "box5 box6"
+    ;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+
+.box1,
+.box2,
+.box3,
+.box4,
+.box5,
+.box6 {
+    overflow: hidden;
+    position: relative;
+}
+
+
+.box1 {
+    /* background-color: teal; */
+    grid-area: box1;
+}
+
+.box2 {
+    /* background-color: rgb(62, 0, 128); */
+    grid-area: box2;
+}
+
+
+.box3 {
+    /* background-color: rgb(128, 0, 73); */
+    grid-area: box3;
+}
+
+.box4 {
+    /* background-color: rgb(128, 122, 0); */
+    grid-area: box4;
+}
+
+.box5 {
+    /* background-color: rgb(128, 64, 0); */
+    grid-area: box5;
+}
+
+.box6 {
+    /* background-color: rgb(0, 128, 58); */
+    grid-area: box6;
+}
+
+.box1 img,
+.box2 img,
+.box3 img,
+.box4 img,
+.box5 img,
+.box6 img {
+    width: 100%;
+    object-fit: cover;
+    transition: all 1s;
+}
+
+.card-content-img {
+    position: absolute;
+    padding: 5px;
+    color: white;
+    text-shadow: 0 0 5px;
+    top: 100%;
+    transition: all 1s;
+    z-index: 200;
+}
+
+.card-content-img h4 {
+    font-size: 2rem;
+    margin-bottom: .5rem;
+}
+
+
+/* hover */
+.grid-layout .card-parent-content-img:hover .card-content-img {
+    top: 0;
+}
+
+.card-parent-content-img:hover img {
+    transform: scale(1.1);
+}
+
+
+
+
+@media (max-width: 800px) {
+    .grid-layout{
+        width: 100%;
+        grid-template-rows: repeat(6 , 300px);
+        grid-template-areas:
+        "box1"
+        "box2"
+        "box3"
+        "box4"
+        "box5"
+        "box6"
+    ;
+    }
+    .animation{
+        display: none;
+    }
 }
