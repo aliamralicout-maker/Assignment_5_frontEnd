@@ -19,6 +19,7 @@
     z-index: 1000;
 }
 
+
 .animation {
     background-color: white;
     width: 800px;
@@ -28,22 +29,22 @@
     overflow: hidden;
 }
 
-/* Cars Animation */
 .animation img {
-    display: block;
     width: 50px;
-    height: auto;
+
     position: absolute;
     top: 50%;
     animation: move 10s infinite linear;
 }
 
+/* العربية الأولى */
 .animation img:first-child {
     animation-delay: 0s;
 }
 
+/* العربية الثانية */
 .animation img:last-child {
-    animation-delay: 5s;
+    animation-delay: -5s;
 }
 
 @keyframes move {
@@ -52,26 +53,21 @@
         transform: translateY(-50%) rotateY(180deg);
     }
 
-    49% {
-        left: calc(100% - 50px);
+    50% {
+        left: 100%;
         transform: translateY(-50%) rotateY(180deg);
     }
 
-    50% {
-        left: calc(100% - 50px);
-        transform: translateY(-50%) rotateY(0deg);
-    }
-
-    99% {
-        left: -60px;
+    51% {
         transform: translateY(-50%) rotateY(0deg);
     }
 
     100% {
         left: -60px;
-        transform: translateY(-50%) rotateY(180deg);
+        transform: translateY(-50%) rotateY(0deg);
     }
 }
+
 
 .logo {
     font-size: 22px;
